@@ -1,0 +1,307 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.2.3-1",
+    "lastTouchedAt": "2026-02-15T20:33:16.662Z"
+  },
+  "wizard": {
+    "lastRunAt": "2026-02-15T20:33:16.637Z",
+    "lastRunVersion": "2026.2.3-1",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  },
+  "auth": {
+    "profiles": {
+      "openrouter:default": {
+        "provider": "openrouter",
+        "mode": "api_key"
+      },
+      "zai:default": {
+        "provider": "zai",
+        "mode": "api_key"
+      },
+      "google-antigravity:dnadir23@gmail.com": {
+        "provider": "google-antigravity",
+        "mode": "oauth"
+      }
+    }
+  },
+  "models": {
+    "providers": {
+      "ollama": {
+        "baseUrl": "http://127.0.0.1:11434/v1",
+        "apiKey": "ollama-local",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "qwen3-coder-next:cloud",
+            "name": "qwen3-coder-next:cloud",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 131072,
+            "maxTokens": 16384
+          },
+          {
+            "id": "minimax-m2.5:cloud",
+            "name": "minimax-m2.5:cloud",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 131072,
+            "maxTokens": 16384
+          },
+          {
+            "id": "qwen3:14b",
+            "name": "qwen3:14b",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 131072,
+            "maxTokens": 16384
+          },
+          {
+            "id": "kimi-k2.5:cloud",
+            "name": "kimi-k2.5:cloud",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 131072,
+            "maxTokens": 16384
+          },
+          {
+            "id": "glm-4.7:cloud",
+            "name": "glm-4.7:cloud",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 131072,
+            "maxTokens": 16384
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "google-antigravity/gemini-3-pro-high",
+        "fallbacks": [
+          "ollama/glm-4.7:cloud",
+          "ollama/kimi-k2.5:cloud",
+          "ollama/minimax-m2.5:cloud",
+          "ollama/qwen3-coder-next:cloud",
+          "openrouter/arcee-ai/trinity-large-preview:free",
+          "openrouter/auto",
+          "openrouter/openrouter/auto",
+          "openrouter/openrouter/free",
+          "zai/glm-4.7",
+          "google-antigravity/claude-opus-4-6-thinking",
+          "google-antigravity/claude-opus-4-5-thinking",
+          "google-antigravity/claude-sonnet-4-5",
+          "google-antigravity/claude-sonnet-4-5-thinking",
+          "google-antigravity/gemini-3-flash",
+          "google-antigravity/gemini-3-pro-low",
+          "google-gemini-cli/gemini-2.5-flash",
+          "google-gemini-cli/gemini-3-flash-preview",
+          "google-gemini-cli/gemini-3-pro-preview"
+        ]
+      },
+      "models": {
+        "ollama/glm-4.7:cloud": {},
+        "ollama/kimi-k2.5:cloud": {},
+        "ollama/minimax-m2.5:cloud": {},
+        "ollama/qwen3-coder-next:cloud": {},
+        "openrouter/arcee-ai/trinity-large-preview:free": {},
+        "openrouter/auto": {
+          "alias": "OpenRouter"
+        },
+        "openrouter/openrouter/auto": {},
+        "openrouter/openrouter/free": {},
+        "zai/glm-4.7": {
+          "alias": "GLM"
+        },
+        "google-antigravity/claude-opus-4-6-thinking": {},
+        "google-antigravity/claude-opus-4-5-thinking": {},
+        "google-antigravity/claude-sonnet-4-5": {},
+        "google-antigravity/claude-sonnet-4-5-thinking": {},
+        "google-antigravity/gemini-3-flash": {},
+        "google-antigravity/gemini-3-pro-high": {},
+        "google-antigravity/gemini-3-pro-low": {},
+        "google-gemini-cli/gemini-2.5-flash": {},
+        "google-gemini-cli/gemini-3-flash-preview": {},
+        "google-gemini-cli/gemini-3-pro-preview": {}
+      },
+      "workspace": "/home/nadir/.openclaw/workspace",
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "name": "Main",
+        "agentDir": "workspace/main",
+        "model": {
+          "primary": "google-antigravity/gemini-3-pro-low"
+        }
+      },
+      {
+        "id": "builder",
+        "name": "Builder",
+        "agentDir": "workspace/builder",
+        "model": {
+          "primary": "google-antigravity/gemini-3-pro-high",
+          "fallbacks": [
+            "ollama/qwen3-coder-next:cloud"
+          ]
+        },
+        "tools": {
+          "profile": "coding"
+        }
+      },
+      {
+        "id": "architect",
+        "name": "Architect",
+        "agentDir": "workspace/architect",
+        "model": {
+          "primary": "google-antigravity/gemini-3-pro-high",
+          "fallbacks": [
+            "ollama/qwen3-coder-next:cloud"
+          ]
+        }
+      },
+      {
+        "id": "hunter",
+        "name": "Hunter",
+        "agentDir": "workspace/hunter",
+        "model": {
+          "primary": "ollama/qwen3:14b",
+          "fallbacks": [
+            "google-antigravity/gemini-3-flash"
+          ]
+        }
+      },
+      {
+        "id": "vision",
+        "name": "Vision",
+        "agentDir": "workspace/vision",
+        "model": {
+          "primary": "google-antigravity/gemini-3-pro-high",
+          "fallbacks": [
+            "ollama/kimi-k2.5:cloud"
+          ]
+        }
+      },
+      {
+        "id": "scaler",
+        "name": "Scaler",
+        "agentDir": "workspace/scaler",
+        "model": {
+          "primary": "ollama/qwen3-coder-next:cloud",
+          "fallbacks": [
+            "google-antigravity/gemini-3-flash"
+          ]
+        }
+      }
+    ]
+  },
+  "tools": {
+    "agentToAgent": {
+      "enabled": true
+    }
+  },
+  "bindings": [
+    {
+      "agentId": "main",
+      "match": {
+        "channel": "discord",
+        "guildId": "1472668766256103537"
+      }
+    }
+  ],
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "dmPolicy": "pairing",
+      "botToken": "8438615375:AAGxLiUHzzSjerPsvv8Ord-Ve30KbgdkumY",
+      "groupPolicy": "allowlist",
+      "streamMode": "partial"
+    },
+    "discord": {
+      "enabled": true,
+      "token": "REDACTED",
+      "groupPolicy": "open"
+    }
+  },
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "72dcea3b5af843f6116332e0e00712ff68e7ac069c1525be"
+    }
+  },
+  "skills": {},
+  "plugins": {
+    "entries": {
+      "telegram": {
+        "enabled": true
+      },
+      "google-antigravity-auth": {
+        "enabled": true
+      },
+      "google-gemini-cli-auth": {
+        "enabled": true
+      },
+      "discord": {
+        "enabled": true
+      }
+    }
+  }
+}

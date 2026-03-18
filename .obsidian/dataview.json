@@ -1,0 +1,9 @@
+{
+  "dataviewInlineQueriesInCodeBlock": true,
+  "dataviewInlineQueriesInComments": true,
+  "dataviewSupportInlineJs": true,
+  "dataviewDefaultDateFormat": "YYYY-MM-DD",
+  "dataviewDefaultDateTimeFormat": "YYYY-MM-DD HH:mm",
+  "dataviewWarnOnEmptyResult": false,
+  "dataviewAllowHtml": true
+}

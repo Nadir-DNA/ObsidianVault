@@ -1,0 +1,14 @@
+{
+  "newFileLocation": "unresolved",
+  "newFileFolderPath": "00-Inbox",
+  "attachmentFolderPath": "Attachments",
+  "defaultDailyNotePath": "10-Daily",
+  "dailyNoteFormat": "YYYY-MM-DD",
+  "useMarkdownLinks": true,
+  "showLineNumber": true,
+  "spellcheck": true,
+  "readableLineLength": false,
+  "strictLineBreaks": false,
+  "showViewHeader": true,
+  "showRibbon": true
+}

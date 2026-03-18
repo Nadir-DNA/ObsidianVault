@@ -1,0 +1,23 @@
+# Obsidian
+.DS_Store
+.obsidian/plugins/
+.obsidian/workspace.json
+
+# System
+Thumbs.db
+Desktop.ini
+
+# Sensitive
+*.key
+*.pem
+*.crt
+*secret*
+*password*
+
+# Logs
+*.log
+
+# Temp
+*.tmp
+*.bak
+20-Projets/Amens/ENV_KEYS.md

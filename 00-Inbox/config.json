@@ -1,0 +1,117 @@
+{
+  "mcpHub": {
+    "version": "1.1.0",
+    "description": "Centralized MCP Hub for OpenClaw Agents",
+    "ollama": {
+      "baseUrl": "http://localhost:11434",
+      "defaultModel": "kimi-k2.5:cloud",
+      "fallbackModel": "qwen3-coder-next:cloud",
+      "timeout": 120
+    },
+    "providers": {
+      "openrouter": {
+        "enabled": true,
+        "baseUrl": "https://openrouter.ai/api/v1",
+        "key": "__OPENROUTER_API_KEY__",
+        "models": ["openrouter/auto", "openrouter/qwen/qwen3-coder:free"]
+      },
+      "anthropic": {
+        "enabled": false,
+        "models": ["claude-3-5-sonnet", "claude-3-haiku"]
+      }
+    },
+    "mcpServers": {
+      "n8n": {
+        "enabled": true,
+        "baseUrl": "http://localhost:5678",
+        "apiKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1MWM4ODJiMy1hNGZmLTQyZGQtYTY1Zi04MTVhMTViZTJhOWIiLCJpc3MiOiJuOG4iLCJhdWQiOiJtY3Atc2VydmVyLWFwaSIsImp0aSI6ImEwODg1NzM3LWRkMjAtNDZhYS05OWZjLWFjNmFhODI2ZmIwOSIsImlhdCI6MTc3MDgzMzc1M30.anAE4jc6G-Y7PWUTJmyuO7DDZPQzsA-io1fnV79AIxg",
+        "tools": ["workflow.execute", "workflow.get", "workflow.create", "webhook.trigger", "mcp-server.execute"],
+        "description": "Automation workflows via n8n with MCP server access"
+      },
+      "git": {
+        "enabled": true,
+        "command": "git",
+        "tools": ["git.status", "git.add", "git.commit", "git.push", "git.log"]
+      },
+      "terminal": {
+        "enabled": true,
+        "command": "bash",
+        "tools": ["terminal.run", "terminal.list", "terminal.kill"]
+      }
+    },
+    "tools": {
+      "filesystem": {
+        "enabled": true,
+        "allowedPaths": [
+          "/home/nadir/.openclaw/workspace",
+          "/home/nadir/.openclaw/memory",
+          "/home/nadir/.openclaw/logs",
+          "/home/nadir/Bureau"
+        ]
+      },
+      "shell": {
+        "enabled": true,
+        "allowedCommands": ["git", "npm", "python3", "ollama", "curl", "n8n", "docker"],
+        "blockedCommands": ["rm -rf /", "sudo", "dd", "mkfs"]
+      },
+      "web": {
+        "enabled": true,
+        "allowedDomains": ["api.openclaw.ai", "clawhub.com", "github.com", "n8n.io"]
+      },
+      "browser": {
+        "enabled": true,
+        "headless": true
+      }
+    },
+    "agents": {
+      "main": {
+        "model": "ollama/kimi-k2.5:cloud",
+        "role": "Assistant general, coordination",
+        "mcp": ["filesystem", "shell", "web", "browser", "git", "terminal"],
+        "workspace": "/home/nadir/.openclaw/workspace"
+      },
+      "builder": {
+        "model": "ollama/qwen3-coder-next:cloud",
+        "role": "Senior Full Stack Engineer",
+        "mcp": ["filesystem", "shell", "web", "git", "terminal"],
+        "workspace": "/home/nadir/.openclaw/workspace-builder",
+        "specialty": "Code generation, React, 3D, Babylon.js"
+      },
+      "architect": {
+        "model": "ollama/qwen3-coder-next:cloud",
+        "role": "Automation & Growth Architect",
+        "mcp": ["filesystem", "shell", "web", "git", "terminal", "n8n"],
+        "workspace": "/home/nadir/.openclaw/workspace-architect",
+        "specialty": "Integrations, watchers, automation workflows"
+      },
+      "manager": {
+        "model": "ollama/kimi-k2.5:cloud",
+        "role": "Ops Manager & Coordinator",
+        "mcp": ["filesystem", "shell", "web", "browser", "git", "terminal", "n8n"],
+        "workspace": "/home/nadir/.openclaw/workspace-manager",
+        "specialty": "Orchestration multi-agents, project coordination"
+      },
+      "vision": {
+        "model": "ollama/kimi-k2.5:cloud",
+        "role": "CPO & Lead Product Designer",
+        "mcp": ["filesystem", "browser", "web"],
+        "workspace": "/home/nadir/.openclaw/workspace-vision",
+        "specialty": "UX/UI, QA assets, design systems"
+      },
+      "innovator": {
+        "model": "ollama/kimi-k2.5:cloud",
+        "role": "Venture Builder",
+        "mcp": ["filesystem", "web", "n8n"],
+        "workspace": "/home/nadir/.openclaw/workspace-innovator",
+        "specialty": "Analysis, improvements, ideas, R&D"
+      },
+      "scaler": {
+        "model": "ollama/qwen3-coder-next:cloud",
+        "role": "VP Growth & Scaling",
+        "mcp": ["filesystem", "shell", "git", "terminal"],
+        "workspace": "/home/nadir/.openclaw/workspace-scaler",
+        "specialty": "Deployment, packaging, distribution"
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "shouldConfirmBeforeCreatingDailyNotes": false,
+  "weeklyNoteFormat": "YYYY-[W]ww",
+  "weeklyNoteTemplate": "",
+  "weeklyNoteFolder": "10-Daily",
+  "dailyNoteTemplate": "Templates/note-quotidienne.md",
+  "dailyNoteFormat": "YYYY-MM-DD",
+  "dailyNoteFolder": "10-Daily"
+}
